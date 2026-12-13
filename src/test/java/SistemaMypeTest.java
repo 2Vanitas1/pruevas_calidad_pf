@@ -198,6 +198,7 @@ public class SistemaMypeTest {
             sell("p" + i, "1");
         }
         double avgMs = (System.nanoTime() - start) / 4000.0 / 1_000_000.0;
+        System.out.println("CNF01 promedio por operacion: " + avgMs + " ms");
         assertTrue("Promedio: " + avgMs + " ms", avgMs < 50);
     }
 
@@ -207,6 +208,7 @@ public class SistemaMypeTest {
         long start = System.nanoTime();
         report();
         long ms = (System.nanoTime() - start) / 1_000_000;
+        System.out.println("CNF02 reporte con 10000 productos: " + ms + " ms");
         assertTrue("Reporte: " + ms + " ms", ms < 500);
     }
 
@@ -219,6 +221,7 @@ public class SistemaMypeTest {
         System.gc();
         long after = rt.totalMemory() - rt.freeMemory();
         long mb = (after - before) / (1024 * 1024);
+        System.out.println("CNF03 memoria adicional con 100000 productos: " + mb + " MB");
         assertTrue("Memoria adicional: " + mb + " MB", mb < 100);
     }
 
