@@ -1,6 +1,6 @@
 package modules;
 
-import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Scanner;
 
@@ -9,8 +9,32 @@ public class Inventory {
 
     public Inventory() {
         // Error: No se inicializan correctamente los productos.
-        products = new HashMap<>();
+        products = new LinkedHashMap<>();
     }
+    public static String normalize(String name) {
+        return name == null ? "" : name.trim().toLowerCase();
+    }
+
+    public boolean hasProduct(String name) {
+        return products.containsKey(name);
+    }
+
+    public boolean isEmpty() {
+        return products.isEmpty();
+    }
+
+    public int countProducts() {
+        return products.size();
+    }
+
+    public int totalUnits() {
+        int total = 0;
+        for (int units : products.values()) {
+            total += units;
+        }
+        return total;
+    }
+
     public int getStock(String name) {
         return products.get(name);
     }
@@ -39,10 +63,24 @@ public class Inventory {
             switch (choice) {
                 case "1":
                     System.out.print("Ingrese el nombre del producto: ");
-                    String productName = scanner.nextLine();
+                    String productName = normalize(scanner.nextLine());
+                    if (productName.isEmpty()) {
+                        System.out.println("Error: el nombre del producto no puede estar vacío.");
+                        return;
+                    }
                     System.out.print("Ingrese la cantidad: ");
-                    int quantity = Integer.parseInt(scanner.nextLine());
-                    products.put(productName, quantity);
+                    int quantity;
+                    try {
+                        quantity = Integer.parseInt(scanner.nextLine().trim());
+                    } catch (NumberFormatException e) {
+                        System.out.println("Error: la cantidad debe ser un número entero (ejemplo: 10).");
+                        return;
+                    }
+                    if (quantity <= 0) {
+                        System.out.println("Error: la cantidad debe ser mayor que cero.");
+                        return;
+                    }
+                    products.merge(productName, quantity, Integer::sum);
                     System.out.println("Producto agregado correctamente.");
                     break;
                 case "2":
