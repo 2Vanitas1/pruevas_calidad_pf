@@ -11,7 +11,19 @@ public class Inventory {
         // Error: No se inicializan correctamente los productos.
         products = new HashMap<>();
     }
+    public int getStock(String name) {
+        return products.get(name);
+    }
 
+    public void updateStock(String name, int quantity) {
+        products.put(name, quantity);
+    }
+
+    public void printInventory() {
+        for (Map.Entry<String, Integer> entry : products.entrySet()) {
+            System.out.println(entry.getKey() + ": " + entry.getValue());
+        }
+    }
     public void manageInventory() {
         Scanner scanner = new Scanner(System.in);
 
@@ -44,6 +56,7 @@ public class Inventory {
                 default:
                     System.out.println("Opción inválida. Intente nuevamente.");
             }
+
         }
     }
 }
