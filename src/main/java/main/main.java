@@ -4,7 +4,7 @@ import modules.Sales;
 import modules.Reports;
 import java.util.Scanner;
 
-public class Main {
+public class main {
     public static void main(String[] args) {
         Inventory inventory = new Inventory();
         Sales sales = new Sales(inventory);
